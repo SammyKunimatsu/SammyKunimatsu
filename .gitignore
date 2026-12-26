@@ -1,0 +1,4 @@
+# cache do gerador (fontes baixadas, previews) e configuracao local do editor
+tools/.cache/
+.claude/
+__pycache__/
