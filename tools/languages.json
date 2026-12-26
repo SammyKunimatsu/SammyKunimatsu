@@ -1,0 +1,36 @@
+{
+  "medido_em": "2026-12",
+  "linguagens": [
+    [
+      "TypeScript",
+      49
+    ],
+    [
+      "C#",
+      17
+    ],
+    [
+      "Python",
+      10
+    ],
+    [
+      "JavaScript",
+      10
+    ],
+    [
+      "Lua",
+      8
+    ],
+    [
+      "Outras",
+      6
+    ]
+  ],
+  "outras": [
+    "shaders",
+    "Java",
+    "Dart",
+    "C++",
+    "SQL"
+  ]
+}

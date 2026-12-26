@@ -1,0 +1,9 @@
+# finais de linha iguais em qualquer sistema
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+
+# o gerador e as artes nao contam como "linguagem" do repositorio do perfil
+tools/** linguist-vendored
+Assets/** linguist-generated

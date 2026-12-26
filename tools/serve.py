@@ -5,7 +5,8 @@
 - Serves the repository root.
 - Sends the same Content-Security-Policy header that raw.githubusercontent.com
   sends for repository files, so an SVG that renders here renders on GitHub.
-- /preview        -> README.md rendered inside a GitHub-like page (dark theme)
+- /preview        -> README.md rendered inside a GitHub-like page (dark theme), with the
+                    profile sidebar and the same column widths as the real page
 - /preview?light  -> same, light theme
 
 The README is rendered by GitHub's own Markdown API through the `gh` CLI
@@ -32,8 +33,14 @@ PAGE = """<!doctype html>
   :root {{ color-scheme: {scheme}; }}
   body {{ margin:0; background:{bg}; color:{fg};
          font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif; }}
-  .wrap {{ max-width: 896px; margin: 24px auto; padding: 0 16px; }}
-  .box {{ border:1px solid {border}; border-radius:6px; padding:24px; }}
+  /* mesmas larguras medidas no perfil real: a barra lateral espreme a coluna do README */
+  .wrap {{ display:flex; gap:16px; justify-content:center; padding:24px 0; }}
+  .side {{ display:none; flex:none; width:256px; }}
+  .side i {{ display:block; border-radius:50%; aspect-ratio:1; background:{border}; margin-bottom:16px; }}
+  .side b {{ display:block; height:14px; border-radius:7px; background:{border}; margin:10px 0; width:70%; }}
+  .box {{ box-sizing:border-box; flex:none; width:calc(100vw - 32px); border:1px solid {border}; border-radius:6px; padding:24px; }}
+  @media (min-width:768px)  {{ .side {{ display:block; }} .box {{ width:calc(100vw - 335px); }} }}
+  @media (min-width:1012px) {{ .side {{ width:296px; }} .box {{ width:min(calc(100vw - 399px), 896px); }} }}
   .box > :first-child {{ margin-top:0; }}
   .path {{ font:12px ui-monospace,SFMono-Regular,Consolas,monospace; color:{muted}; margin-bottom:16px; }}
   img {{ max-width:100%; box-sizing:content-box; border-style:none; }}
@@ -53,7 +60,7 @@ PAGE = """<!doctype html>
   td, th {{ padding:6px 13px; border:1px solid {border}; }}
   sub {{ font-size:75%; }}
 </style></head>
-<body><div class="wrap"><div class="box">
+<body><div class="wrap"><div class="side"><i></i><b></b><b></b><b></b></div><div class="box">
 <div class="path">SammyKunimatsu / README.md</div>
 {html}
 </div></div></body></html>
